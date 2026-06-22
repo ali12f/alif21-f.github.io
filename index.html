@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Fouani — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A1628;
+  --navy2: #112240;
+  --blue: #2563EB;
+  --blue2: #3B82F6;
+  --cyan: #06B6D4;
+  --green: #10B981;
+  --orange: #F59E0B;
+  --red: #EF4444;
+  --white: #FFFFFF;
+  --light: #F8FAFC;
+  --light2: #F1F5F9;
+  --gray: #64748B;
+  --dark-text: #0F172A;
+  --border: #E2E8F0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter', sans-serif; background:var(--light); color:var(--dark-text); overflow-x:hidden; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:var(--navy);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.1rem 5%;
+  box-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; color:var(--white); letter-spacing:-0.02em; }
+.nav-logo span { color:var(--cyan); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover { color:var(--cyan); }
+.nav-cta { background:var(--blue); color:var(--white)!important; padding:0.5rem 1.2rem; border-radius:6px; font-weight:600!important; transition:background 0.2s!important; }
+.nav-cta:hover { background:var(--blue2)!important; color:var(--white)!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:25px; height:2px; background:white; border-radius:2px; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  background:var(--navy);
+  display:flex; align-items:center;
+  padding:8rem 5% 4rem;
+  position:relative; overflow:hidden;
+}
+.hero-bg-circles {
+  position:absolute; inset:0; pointer-events:none;
+}
+.circle {
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,0.15), transparent 70%);
+}
+.circle-1 { width:600px; height:600px; top:-100px; right:-100px; }
+.circle-2 { width:400px; height:400px; bottom:-50px; left:-50px; background:radial-gradient(circle, rgba(6,182,212,0.1), transparent 70%); }
+.hero-grid-bg {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+}
+.hero-content { position:relative; max-width:750px; }
+.hero-available {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3);
+  color:var(--green); padding:0.4rem 1rem; border-radius:100px;
+  font-size:0.8rem; font-weight:600; margin-bottom:1.5rem; letter-spacing:0.05em;
+}
+.hero-available-dot { width:7px; height:7px; background:var(--green); border-radius:50%; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family:'Syne', sans-serif; font-weight:800;
+  font-size:clamp(3rem, 7vw, 5.5rem);
+  line-height:1.05; letter-spacing:-0.03em;
+  color:var(--white); margin-bottom:1rem;
+}
+.hero h1 .highlight { color:var(--cyan); }
+.hero h1 .highlight2 { color:var(--blue2); }
+.hero-role {
+  font-family:'JetBrains Mono', monospace;
+  font-size:1rem; color:rgba(255,255,255,0.5);
+  margin-bottom:1.5rem;
+}
+.hero-role span { color:var(--orange); }
+.hero-desc { font-size:1.1rem; color:rgba(255,255,255,0.65); line-height:1.7; max-width:560px; margin-bottom:2.5rem; }
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--blue); color:white; padding:0.85rem 1.8rem;
+  border-radius:8px; text-decoration:none; font-weight:600; font-size:0.95rem;
+  transition:all 0.2s; border:2px solid var(--blue);
+}
+.btn-primary:hover { background:transparent; color:var(--blue2); }
+.btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  border:2px solid rgba(255,255,255,0.2); color:white;
+  padding:0.85rem 1.8rem; border-radius:8px; text-decoration:none;
+  font-weight:500; font-size:0.95rem; transition:all 0.2s;
+}
+.btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+.hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+.hero-stat-num { font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; color:var(--white); line-height:1; }
+.hero-stat-label { font-size:0.8rem; color:rgba(255,255,255,0.4); margin-top:4px; text-transform:uppercase; letter-spacing:0.08em; }
+
+/* ── SECTION BASE ── */
+section { padding:5rem 5%; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-eyebrow {
+  font-family:'JetBrains Mono', monospace; font-size:0.75rem;
+  color:var(--blue); text-transform:uppercase; letter-spacing:0.2em;
+  margin-bottom:0.75rem; display:flex; align-items:center; gap:8px;
+}
+.section-eyebrow::before { content:''; width:30px; height:2px; background:var(--blue); border-radius:2px; }
+.section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,4vw,3rem); letter-spacing:-0.02em; margin-bottom:3rem; }
+
+/* ── ABOUT ── */
+#about { background:var(--white); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.about-text p { font-size:1.05rem; color:var(--gray); line-height:1.8; margin-bottom:1.2rem; }
+.about-text p strong { color:var(--dark-text); }
+.about-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.about-card {
+  background:var(--light); border:1px solid var(--border);
+  border-radius:12px; padding:1.25rem; text-align:center;
+  transition:all 0.2s;
+}
+.about-card:hover { border-color:var(--blue); transform:translateY(-2px); }
+.about-card-icon { font-size:1.8rem; margin-bottom:0.5rem; }
+.about-card-num { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--blue); line-height:1; }
+.about-card-label { font-size:0.8rem; color:var(--gray); margin-top:4px; }
+
+/* ── SKILLS ── */
+#skills { background:var(--light); }
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; }
+.skill-card {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:14px; padding:1.5rem; transition:all 0.25s;
+  position:relative; overflow:hidden;
+}
+.skill-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan));
+  transform:scaleX(0); transition:transform 0.25s; transform-origin:left;
+}
+.skill-card:hover { border-color:var(--blue2); transform:translateY(-3px); box-shadow:0 10px 30px rgba(37,99,235,0.1); }
+.skill-card:hover::after { transform:scaleX(1); }
+.skill-card-header { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+.skill-card-icon { font-size:1.5rem; width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+.skill-card-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.skill-tag { font-size:0.75rem; padding:0.25rem 0.6rem; border-radius:5px; font-weight:500; }
+.tag-blue { background:#EFF6FF; color:#1D4ED8; }
+.tag-cyan { background:#ECFEFF; color:#0E7490; }
+.tag-green { background:#F0FDF4; color:#166534; }
+.tag-orange { background:#FFF7ED; color:#9A3412; }
+.tag-purple { background:#FAF5FF; color:#6B21A8; }
+.tag-red { background:#FFF1F2; color:#9F1239; }
+
+/* ── PROJECTS ── */
+#projects { background:var(--white); }
+.projects-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(330px,1fr)); gap:1.5rem; }
+.project-card {
+  background:var(--light); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden; transition:all 0.25s;
+}
+.project-card:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(0,0,0,0.1); border-color:var(--blue2); }
+.project-banner {
+  height:140px; display:flex; align-items:center; justify-content:center;
+  font-size:4rem; position:relative; overflow:hidden;
+}
+.banner-pizza { background:linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.banner-fire { background:linear-gradient(135deg, #FEE2E2, #FECACA); }
+.banner-ml { background:linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+.banner-emotion { background:linear-gradient(135deg, #ECFDF5, #D1FAE5); }
+.banner-baby { background:linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+.banner-hotel { background:linear-gradient(135deg, #FDF4FF, #FAE8FF); }
+.project-body { padding:1.25rem; }
+.project-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:0.5rem; }
+.project-desc { font-size:0.85rem; color:var(--gray); line-height:1.6; margin-bottom:1rem; }
+.project-tech { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:1rem; }
+.tech-tag { font-family:'JetBrains Mono',monospace; font-size:0.7rem; background:var(--navy); color:rgba(255,255,255,0.8); padding:0.2rem 0.55rem; border-radius:4px; }
+.project-links { display:flex; gap:0.75rem; }
+.project-link { font-size:0.8rem; color:var(--blue); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:0.35rem 0.8rem; border:1.5px solid var(--blue); border-radius:6px; transition:all 0.2s; }
+.project-link:hover { background:var(--blue); color:white; }
+
+/* ── EXPERIENCE ── */
+#experience { background:var(--light); }
+.exp-timeline { display:flex; flex-direction:column; gap:0; position:relative; }
+.exp-timeline::before { content:''; position:absolute; left:28px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--blue), var(--cyan)); }
+.exp-item { display:flex; gap:1.5rem; padding-bottom:2.5rem; position:relative; }
+.exp-dot {
+  width:58px; height:58px; border-radius:14px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; z-index:1; border:3px solid var(--white);
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+.dot-blue { background:linear-gradient(135deg, #2563EB, #3B82F6); }
+.dot-cyan { background:linear-gradient(135deg, #0891B2, #06B6D4); }
+.dot-green { background:linear-gradient(135deg, #059669, #10B981); }
+.dot-orange { background:linear-gradient(135deg, #D97706, #F59E0B); }
+.dot-purple { background:linear-gradient(135deg, #7C3AED, #8B5CF6); }
+.exp-content {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:14px; padding:1.5rem; flex:1; transition:all 0.2s;
+}
+.exp-content:hover { border-color:var(--blue2); box-shadow:0 6px 20px rgba(37,99,235,0.08); }
+.exp-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem; }
+.exp-role { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; }
+.exp-date { font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--blue); background:#EFF6FF; padding:0.25rem 0.7rem; border-radius:100px; white-space:nowrap; }
+.exp-company { font-size:0.9rem; color:var(--blue); font-weight:600; margin-bottom:0.75rem; }
+.exp-bullets { list-style:none; display:flex; flex-direction:column; gap:0.4rem; }
+.exp-bullets li { font-size:0.875rem; color:var(--gray); line-height:1.6; padding-left:1rem; position:relative; }
+.exp-bullets li::before { content:'▹'; position:absolute; left:0; color:var(--cyan); font-size:0.7rem; top:3px; }
+.exp-award { display:inline-flex; align-items:center; gap:6px; background:#FFF7ED; color:#9A3412; font-size:0.75rem; font-weight:600; padding:0.25rem 0.7rem; border-radius:100px; margin-top:0.5rem; border:1px solid #FED7AA; }
+
+/* ── CERTIFICATIONS ── */
+#certifications { background:var(--white); }
+.certs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1rem; }
+.cert-card {
+  background:var(--light); border:1px solid var(--border);
+  border-radius:12px; padding:1.25rem; display:flex; gap:1rem; align-items:flex-start;
+  transition:all 0.2s;
+}
+.cert-card:hover { border-color:var(--blue); transform:translateX(4px); }
+.cert-icon { font-size:1.8rem; flex-shrink:0; }
+.cert-name { font-weight:600; font-size:0.9rem; margin-bottom:0.25rem; }
+.cert-issuer { font-size:0.8rem; color:var(--gray); }
+.cert-date { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--blue); margin-top:4px; }
+
+/* ── CONTACT ── */
+#contact { background:var(--navy); }
+#contact .section-eyebrow { color:var(--cyan); }
+#contact .section-eyebrow::before { background:var(--cyan); }
+#contact .section-title { color:var(--white); }
+.contact-sub { font-size:1.1rem; color:rgba(255,255,255,0.6); margin-bottom:3rem; max-width:500px; line-height:1.7; }
+.contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1rem; margin-bottom:3rem; }
+.contact-card {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px; padding:1.25rem; text-align:center;
+  text-decoration:none; transition:all 0.2s; display:block;
+}
+.contact-card:hover { background:rgba(37,99,235,0.2); border-color:var(--blue2); transform:translateY(-3px); }
+.contact-card-icon { font-size:1.8rem; margin-bottom:0.5rem; }
+.contact-card-label { font-size:0.75rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+.contact-card-value { font-size:0.9rem; color:rgba(255,255,255,0.8); font-weight:500; word-break:break-all; }
+
+/* ── FOOTER ── */
+footer { background:var(--navy); border-top:1px solid rgba(255,255,255,0.05); padding:1.5rem 5%; text-align:center; }
+footer p { font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:rgba(255,255,255,0.3); }
+footer span { color:var(--cyan); }
+
+/* ── SCROLL TO TOP ── */
+.scroll-top {
+  position:fixed; bottom:2rem; right:2rem;
+  background:var(--blue); color:white; width:44px; height:44px;
+  border-radius:10px; border:none; cursor:pointer; font-size:1.1rem;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 15px rgba(37,99,235,0.3); transition:all 0.2s;
+  opacity:0; pointer-events:none; z-index:999;
+}
+.scroll-top.visible { opacity:1; pointer-events:all; }
+.scroll-top:hover { transform:translateY(-3px); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .nav-links.open { display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--navy); padding:1.5rem; gap:1.2rem; }
+  .hero { padding:7rem 5% 4rem; }
+  .hero h1 { font-size:3rem; }
+  .about-grid { grid-template-columns:1fr; }
+  .exp-timeline::before { left:22px; }
+  .exp-dot { width:46px; height:46px; font-size:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ali<span>.</span>dev</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circles">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-available">
+      <div class="hero-available-dot"></div>
+      Available for internships & opportunities
+    </div>
+    <h1>
+      Ali<br>
+      <span class="highlight">Fouani</span>
+    </h1>
+    <div class="hero-role">
+      <span>const</span> role = <span>"Full Stack Developer & Cybersecurity Engineer"</span>
+    </div>
+    <p class="hero-desc">
+      Final-year Computer Communication Engineering student at Antonine University, Lebanon. 
+      Building secure, scalable web apps and AI-powered systems. 
+      3 internships. 8+ real-world projects. Ready to contribute.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="https://github.com/alif21-f" target="_blank" class="btn-outline">GitHub ↗</a>
+      <a href="https://linkedin.com/in/ali-fouani-b76997349" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">3+</div><div class="hero-stat-label">Internships</div></div>
+      <div><div class="hero-stat-num">8+</div><div class="hero-stat-label">Projects</div></div>
+      <div><div class="hero-stat-num">80</div><div class="hero-stat-label">GPA / 100</div></div>
+      <div><div class="hero-stat-num">97%</div><div class="hero-stat-label">ML Model AUC</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">who I am</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">Engineer. Developer.<br>Problem Solver.</h2>
+        <p>I'm <strong>Ali Fouani</strong>, a final-year Computer Communication Engineering student at <strong>Antonine University</strong> in Zahle, Lebanon, with a strong passion for building things that matter.</p>
+        <p>My expertise spans <strong>full-stack web development</strong>, <strong>cybersecurity</strong>, <strong>machine learning</strong>, and <strong>IoT systems</strong>. I've led multi-member engineering teams, contributed to real security projects, and completed multiple international internships.</p>
+        <p>I believe technology is most powerful when it's secure, scalable, and genuinely useful to real people. That's what drives every line of code I write.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="mailto:ali222fouani@gmail.com" style="display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:white;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">📧 Get In Touch</a>
+          <a href="https://github.com/alif21-f" target="_blank" style="display:inline-flex;align-items:center;gap:6px;border:2px solid var(--border);color:var(--dark-text);padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.9rem;">⚡ GitHub</a>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <div class="about-card-num">2027</div>
+          <div class="about-card-label">Expected Graduation</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💼</div>
+          <div class="about-card-num">3+</div>
+          <div class="about-card-label">Internships Done</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🚀</div>
+          <div class="about-card-num">8+</div>
+          <div class="about-card-label">Projects Built</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌍</div>
+          <div class="about-card-num">3</div>
+          <div class="about-card-label">Languages Spoken</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔒</div>
+          <div class="about-card-num">8</div>
+          <div class="about-card-label">Vulnerabilities Found</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🤖</div>
+          <div class="about-card-num">97%</div>
+          <div class="about-card-label">Best ML Model AUC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow">what I work with</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#EFF6FF;">⚛️</div>
+          <div class="skill-card-title">Frontend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-blue">React.js</span>
+          <span class="skill-tag tag-blue">Next.js</span>
+          <span class="skill-tag tag-blue">TypeScript</span>
+          <span class="skill-tag tag-blue">JavaScript</span>
+          <span class="skill-tag tag-blue">HTML5 / CSS3</span>
+          <span class="skill-tag tag-blue">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#ECFEFF;">🖥️</div>
+          <div class="skill-card-title">Backend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-cyan">Node.js</span>
+          <span class="skill-tag tag-cyan">Express.js</span>
+          <span class="skill-tag tag-cyan">REST APIs</span>
+          <span class="skill-tag tag-cyan">JWT Auth</span>
+          <span class="skill-tag tag-cyan">Python</span>
+          <span class="skill-tag tag-cyan">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#F0FDF4;">🗄️</div>
+          <div class="skill-card-title">Databases</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-green">MongoDB</span>
+          <span class="skill-tag tag-green">MySQL</span>
+          <span class="skill-tag tag-green">Firebase</span>
+          <span class="skill-tag tag-green">PostgreSQL</span>
+          <span class="skill-tag tag-green">Mongoose</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#FAF5FF;">🤖</div>
+          <div class="skill-card-title">AI & Machine Learning</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-purple">Python</span>
+          <span class="skill-tag tag-purple">LSTM</span>
+          <span class="skill-tag tag-purple">Random Forest</span>
+          <span class="skill-tag tag-purple">Scikit-learn</span>
+          <span class="skill-tag tag-purple">Pandas</span>
+          <span class="skill-tag tag-purple">Azure ML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#FFF1F2;">🔒</div>
+          <div class="skill-card-title">Cybersecurity</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-red">Penetration Testing</span>
+          <span class="skill-tag tag-red">AES-256</span>
+          <span class="skill-tag tag-red">SSL/TLS</span>
+          <span class="skill-tag tag-red">RBAC</span>
+          <span class="skill-tag tag-red">Cryptography</span>
+          <span class="skill-tag tag-red">Kali Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#FFF7ED;">☁️</div>
+          <div class="skill-card-title">Cloud & DevOps</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-orange">Azure</span>
+          <span class="skill-tag tag-orange">AWS</span>
+          <span class="skill-tag tag-orange">GCP</span>
+          <span class="skill-tag tag-orange">Docker</span>
+          <span class="skill-tag tag-orange">Git / GitHub</span>
+          <span class="skill-tag tag-orange">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#ECFEFF;">📡</div>
+          <div class="skill-card-title">IoT & Embedded</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-cyan">MQTT</span>
+          <span class="skill-tag tag-cyan">Azure IoT Hub</span>
+          <span class="skill-tag tag-cyan">Firebase RT</span>
+          <span class="skill-tag tag-cyan">Sensors</span>
+          <span class="skill-tag tag-cyan">Logic Apps</span>
+          <span class="skill-tag tag-cyan">Edge Computing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-icon" style="background:#EFF6FF;">🌐</div>
+          <div class="skill-card-title">Networking</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-blue">TCP/IP</span>
+          <span class="skill-tag tag-blue">CCNA</span>
+          <span class="skill-tag tag-blue">VPN</span>
+          <span class="skill-tag tag-blue">DNS / DHCP</span>
+          <span class="skill-tag tag-blue">Subnetting</span>
+          <span class="skill-tag tag-blue">Wireless</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow">what I've built</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-banner banner-pizza">🍕</div>
+        <div class="project-body">
+          <div class="project-title">Pizza Delivery Full Stack App</div>
+          <div class="project-desc">Complete pizza delivery platform with custom pizza builder, real-time order tracking, admin dashboard, inventory management, and mock payment checkout.</div>
+          <div class="project-tech">
+            <span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MongoDB</span><span class="tech-tag">JWT</span>
+            <span class="tech-tag">Express.js</span><span class="tech-tag">Nodemailer</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-banner banner-fire">🔥</div>
+        <div class="project-body">
+          <div class="project-title">Forest Fire Prevention System</div>
+          <div class="project-desc">IoT + ML pipeline on Azure for real-time forest fire risk prediction. Binary classifier in Azure ML Studio with automated emergency SMS/email alerts.</div>
+          <div class="project-tech">
+            <span class="tech-tag">Azure IoT</span><span class="tech-tag">ML Studio</span>
+            <span class="tech-tag">MQTT</span><span class="tech-tag">Logic Apps</span>
+            <span class="tech-tag">Python</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-banner banner-ml">📊</div>
+        <div class="project-body">
+          <div class="project-title">Credit Scoring ML Model</div>
+          <div class="project-desc">End-to-end ML pipeline using Random Forest achieving 97.45% AUC. Full preprocessing, feature engineering, and model evaluation pipeline.</div>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span><span class="tech-tag">Random Forest</span>
+            <span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span>
+            <span class="tech-tag">97.45% AUC</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-banner banner-emotion">🎤</div>
+        <div class="project-body">
+          <div class="project-title">Emotion Recognition from Speech</div>
+          <div class="project-desc">Deep learning LSTM model recognizing 8 emotion classes from speech signals. Full audio preprocessing pipeline with feature extraction.</div>
+          <div class="project-tech">
+            <span class="tech-tag">LSTM</span><span class="tech-tag">Deep Learning</span>
+            <span class="tech-tag">Python</span><span class="tech-tag">Audio ML</span>
+            <span class="tech-tag">8 Classes</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-banner banner-baby">👶</div>
+        <div class="project-body">
+          <div class="project-title">Baby Monitoring System</div>
+          <div class="project-desc">Real-time IoT monitoring system tracking temperature, sound, and motion. MQTT streaming to Firebase with live React.js dashboard and threshold alerts.</div>
+          <div class="project-tech">
+            <span class="tech-tag">IoT</span><span class="tech-tag">MQTT</span>
+            <span class="tech-tag">Firebase</span><span class="tech-tag">React.js</span>
+            <span class="tech-tag">Real-time</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-banner banner-hotel">🏨</div>
+        <div class="project-body">
+          <div class="project-title">Hotel Management Platform</div>
+          <div class="project-desc">Full-stack hotel system supporting 200+ active bookings. Fixed 12 API bugs, optimized queries (-40% response time), found 8 security vulnerabilities.</div>
+          <div class="project-tech">
+            <span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MySQL</span><span class="tech-tag">Security Audit</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alif21-f" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow">where I've worked</div>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot dot-blue">🤖</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Machine Learning Intern</div>
+            <div class="exp-date">Jun 2026 – Jul 2026</div>
+          </div>
+          <div class="exp-company">CodeAlpha — Remote</div>
+          <ul class="exp-bullets">
+            <li>Built Credit Scoring Model using Random Forest achieving 97.45% AUC score.</li>
+            <li>Developed Emotion Recognition from Speech using LSTM deep learning (8 emotion classes).</li>
+            <li>Created Disease Prediction model benchmarking 4 ML algorithms end-to-end.</li>
+            <li>Published all 3 projects with full documentation on GitHub.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot dot-cyan">🌐</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Web Development & Design Intern</div>
+            <div class="exp-date">Jun 2026 – Jul 2026</div>
+          </div>
+          <div class="exp-company">Oasis Infobyte — AICTE SIP (Remote)</div>
+          <ul class="exp-bullets">
+            <li>Built full-stack Pizza Delivery App (Level 3) with React.js, Node.js, Express, MongoDB Atlas.</li>
+            <li>Implemented JWT auth, RBAC, email verification, forgot/reset password system.</li>
+            <li>Built Admin Panel with order lifecycle management and inventory tracking with email alerts.</li>
+            <li>Integrated mock payment checkout with order confirmation notifications.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot dot-green">🔒</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Full-Stack Development & Security Intern</div>
+            <div class="exp-date">Jun – Sep 2025</div>
+          </div>
+          <div class="exp-company">IT Market Limited — Accra, Ghana</div>
+          <ul class="exp-bullets">
+            <li>Built hotel management platform supporting 200+ active bookings with 5+ user roles.</li>
+            <li>Fixed 12 critical API bugs; optimized 5 MySQL queries reducing response time by ~40%.</li>
+            <li>Identified 8 security vulnerabilities (XSS, IDOR) through independent security audit.</li>
+          </ul>
+          <div class="exp-award">🏆 Internship Excellence Recognition Award</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot dot-orange">🔥</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Team Leader — Forest Fire Prevention System</div>
+            <div class="exp-date">2024 – 2025</div>
+          </div>
+          <div class="exp-company">Antonine University — IoT & ML Research</div>
+          <ul class="exp-bullets">
+            <li>Led 7-member team building IoT + ML pipeline on Azure for real-time fire risk prediction.</li>
+            <li>Integrated multi-sensor nodes (temp, humidity, gas) via MQTT to Azure IoT Hub.</li>
+            <li>Trained binary classifier in Azure ML Studio; automated alerts via Logic Apps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot dot-purple">🔐</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Web Application Security Hardening</div>
+            <div class="exp-date">2024 – 2025</div>
+          </div>
+          <div class="exp-company">Antonine University | Supervisor: Dr. Elie Dagher</div>
+          <ul class="exp-bullets">
+            <li>Secured hotel web app with RBAC, bcrypt, SSL/TLS, AES-256, and session expiry.</li>
+            <li>Passed full penetration testing covering XSS, CSRF, brute force, and session hijacking.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-eyebrow">credentials</div>
+    <h2 class="section-title">Certifications & Awards</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CCNAv7: Introduction to Networks</div>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+          <div class="cert-date">Jun 2023</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CCNA: Switching, Routing & Wireless</div>
+          <div class="cert-issuer">Cisco / Antonine University</div>
+          <div class="cert-date">Feb 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⏳</div>
+        <div>
+          <div class="cert-name">CCNA: Scaling & Connecting Networks</div>
+          <div class="cert-issuer">Cisco / Antonine University</div>
+          <div class="cert-date">In Progress</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🐼</div>
+        <div>
+          <div class="cert-name">Pandas</div>
+          <div class="cert-issuer">Kaggle</div>
+          <div class="cert-date">Jun 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🧠</div>
+        <div>
+          <div class="cert-name">Intro to Deep Learning</div>
+          <div class="cert-issuer">Kaggle</div>
+          <div class="cert-date">Jun 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">Internship Completion Certificate</div>
+          <div class="cert-issuer">IT Market Limited, Accra, Ghana</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">Internship Excellence Recognition Award</div>
+          <div class="cert-issuer">IT Market Limited, Ghana</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">get in touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="contact-sub">Open to internships, junior roles, freelance projects, and research collaborations. Based in Lebanon — available remotely worldwide.</p>
+    <div class="contact-grid">
+      <a href="mailto:ali222fouani@gmail.com" class="contact-card">
+        <div class="contact-card-icon">📧</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value">ali222fouani@gmail.com</div>
+      </a>
+      <a href="https://linkedin.com/in/ali-fouani-b76997349" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-value">ali-fouani-b76997349</div>
+      </a>
+      <a href="https://github.com/alif21-f" target="_blank" class="contact-card">
+        <div class="contact-card-icon">⚡</div>
+        <div class="contact-card-label">GitHub</div>
+        <div class="contact-card-value">github.com/alif21-f</div>
+      </a>
+      <a href="tel:+96176658007" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-value">+961 76 658 007</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ❤️ by <span>Ali Fouani</span> — Zahle, Lebanon © 2026</p>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+});
+
+// Smooth active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--cyan)' : '';
+  });
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.project-card, .skill-card, .exp-content, .cert-card, .about-card').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
